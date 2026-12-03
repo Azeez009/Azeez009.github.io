@@ -644,7 +644,7 @@
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
       if (hIdx > 0) { hIdx--; termIn.value = history[hIdx]; } else { hIdx = -1; termIn.value = ""; }
-    } else if (e.key === "Tab") {
+    } else if (e.key === "Tab" && !e.shiftKey && termIn.value.trim() && Object.keys(COMMANDS).some(k => k.startsWith(termIn.value.trim().toLowerCase()) && k !== termIn.value.trim().toLowerCase())) {
       e.preventDefault();
       const v = termIn.value.trim().toLowerCase();
       if (!v) return;
@@ -717,3 +717,4 @@
     }
   });
 })();
+
